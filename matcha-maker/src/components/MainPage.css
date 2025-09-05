@@ -4,11 +4,22 @@
   position: relative;
   width: 1024px;
   height: 1366px;
-  background: #FEFFE9;
+  background: linear-gradient(135deg, #FEFFE9 0%, #F0F8E8 50%, #E8F5E8 100%);
   border: 5px solid #1E2E10;
   display: flex;
   flex-direction: column;
   align-items: center;
+  animation: gentleContainerFloat 8s ease-in-out infinite;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes gentleContainerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.3deg);
+  }
 }
 
 .main-content {
@@ -17,12 +28,17 @@
   position: relative;
 }
 
-.matcha-title {
+.main-header {
   position: absolute;
-  width: 726px;
-  height: 92px;
   left: 61px;
   top: 113px;
+  width: 726px;
+  text-align: center;
+}
+
+.matcha-title {
+  width: 100%;
+  height: 92px;
   margin: 0;
   
   font-family: 'Pixelify Sans', cursive;
@@ -32,6 +48,14 @@
   line-height: 120px;
   color: #1E2E10;
   animation: titleSlideIn 1.5s ease-out, titleGlow 3s ease-in-out 1.5s infinite alternate;
+}
+
+.main-subtitle {
+  font-family: 'Pixelify Sans', cursive;
+  font-size: 24px;
+  color: #295105;
+  margin: 10px 0 0 0;
+  animation: subtitleFadeIn 2s ease-out 1s both;
 }
 
 @keyframes titleSlideIn {
@@ -51,6 +75,17 @@
   }
   100% {
     text-shadow: 0 0 20px rgba(30, 46, 16, 0.8), 0 0 30px rgba(41, 81, 5, 0.4);
+  }
+}
+
+@keyframes subtitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

@@ -5,7 +5,10 @@ const MainPage = ({ onPlayClick }) => {
   return (
     <div className="main-container">
       <div className="main-content">
-        <h1 align = "center" className="matcha-title">Matcha Maker</h1>
+        <header className="main-header">
+          <h1 className="matcha-title">Matcha Maker</h1>
+          <p className="main-subtitle">Create your perfect matcha latte</p>
+        </header>
         
         <div className="background-rectangle">
           <button className="play-button" onClick={onPlayClick}>

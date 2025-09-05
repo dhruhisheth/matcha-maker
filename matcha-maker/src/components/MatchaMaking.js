@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import './MatchaMaking.css';
 
-const MatchaMaking = ({ onBackToMain }) => {
+const MatchaMaking = ({ onComplete, onBack }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState([]);
-  const [showConfetti, setShowConfetti] = useState(false);
+  const [showMatchaAnimation, setShowMatchaAnimation] = useState(false);
+  const [showWaterAnimation, setShowWaterAnimation] = useState(false);
 
   const steps = [
     { 
@@ -39,13 +40,18 @@ const MatchaMaking = ({ onBackToMain }) => {
 
   const handleStepClick = (stepIndex) => {
     if (stepIndex === currentStep) {
+      // Trigger specific animations based on step
+      if (stepIndex === 1) { // Add Matcha step
+        setShowMatchaAnimation(true);
+        setTimeout(() => setShowMatchaAnimation(false), 2000);
+      } else if (stepIndex === 2) { // Add Water step
+        setShowWaterAnimation(true);
+        setTimeout(() => setShowWaterAnimation(false), 2000);
+      }
+      
       setCompletedSteps(prev => [...prev, stepIndex]);
       if (stepIndex < steps.length - 1) {
         setCurrentStep(stepIndex + 1);
-      } else {
-        // Last step completed - show confetti
-        setShowConfetti(true);
-        setTimeout(() => setShowConfetti(false), 3000);
       }
     }
   };
@@ -54,18 +60,21 @@ const MatchaMaking = ({ onBackToMain }) => {
     if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      onBackToMain();
+      onComplete();
     }
   };
 
   const handleBack = () => {
-    onBackToMain();
+    onBack();
   };
 
   return (
     <div className="matcha-making-container">
       <div className="matcha-making-content">
-        <h1 className="matcha-making-title">Matcha Making Process</h1>
+        <header className="matcha-making-header">
+          <h1 className="matcha-making-title">Matcha Making Process</h1>
+          <p className="matcha-making-subtitle">Follow these steps to prepare your matcha</p>
+        </header>
         
         <div className="steps-container">
           {steps.map((step, index) => (
@@ -85,7 +94,25 @@ const MatchaMaking = ({ onBackToMain }) => {
                     ))}
                   </div>
                 ) : (
-                  <img src={step.image} alt={step.name} className="step-image" />
+                  <div className="step-image-wrapper">
+                    <img src={step.image} alt={step.name} className="step-image" />
+                    {index === 1 && showMatchaAnimation && (
+                      <div className="matcha-powder-animation">
+                        <div className="powder-particle"></div>
+                        <div className="powder-particle"></div>
+                        <div className="powder-particle"></div>
+                        <div className="powder-particle"></div>
+                        <div className="powder-particle"></div>
+                      </div>
+                    )}
+                    {index === 2 && showWaterAnimation && (
+                      <div className="water-pour-animation">
+                        <div className="water-stream"></div>
+                        <div className="water-splash"></div>
+                        <div className="steam-effect"></div>
+                      </div>
+                    )}
+                  </div>
                 )}
                 {completedSteps.includes(index) && (
                   <div className="checkmark">✓</div>
@@ -108,7 +135,7 @@ const MatchaMaking = ({ onBackToMain }) => {
           )}
           {currentStep === steps.length - 1 && (
             <button className="finish-button" onClick={handleNext}>
-              Finish
+              Next: Choose Milk
             </button>
           )}
         </div>
@@ -125,20 +152,6 @@ const MatchaMaking = ({ onBackToMain }) => {
           </p>
         </div>
 
-        {showConfetti && (
-          <div className="confetti-container">
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-            <div className="confetti"></div>
-          </div>
-        )}
       </div>
     </div>
   );

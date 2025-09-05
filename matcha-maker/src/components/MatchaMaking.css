@@ -4,12 +4,23 @@
   position: relative;
   width: 1024px;
   height: 1366px;
-  background: #FEFFE9;
+  background: linear-gradient(135deg, #FEFFE9 0%, #F0F8E8 50%, #E8F5E8 100%);
   border: 5px solid #1E2E10;
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow-y: auto;
+  animation: gentleContainerFloat 8s ease-in-out infinite;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes gentleContainerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.3deg);
+  }
 }
 
 .matcha-making-container::before {
@@ -57,6 +68,11 @@
   filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
 }
 
+.matcha-making-header {
+  text-align: center;
+  margin: 20px 0 40px 0;
+}
+
 .matcha-making-title {
   font-family: 'Pixelify Sans', cursive;
   font-style: normal;
@@ -64,9 +80,16 @@
   font-size: 80px;
   line-height: 90px;
   color: #1E2E10;
-  text-align: center;
-  margin: 20px 0 40px 0;
+  margin: 0;
   animation: titleSlideIn 1.5s ease-out, titleGlow 3s ease-in-out 1.5s infinite alternate, titleFloat 4s ease-in-out 2s infinite;
+}
+
+.matcha-making-subtitle {
+  font-family: 'Pixelify Sans', cursive;
+  font-size: 20px;
+  color: #295105;
+  margin: 10px 0 0 0;
+  animation: subtitleFadeIn 2s ease-out 1s both;
 }
 
 @keyframes titleSlideIn {
@@ -95,6 +118,17 @@
   }
   50% {
     transform: translateY(-8px);
+  }
+}
+
+@keyframes subtitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -161,6 +195,12 @@
   width: 150px;
   height: 150px;
   margin-bottom: 15px;
+}
+
+.step-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 150px;
 }
 
 .step-image {
@@ -442,5 +482,240 @@
   100% {
     transform: translateY(100vh) rotate(720deg);
     opacity: 0;
+  }
+}
+
+/* Matcha Powder Animation */
+.matcha-powder-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.powder-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #4CAF50;
+  border-radius: 50%;
+  animation: powderFall 1.5s ease-in-out;
+}
+
+.powder-particle:nth-child(1) {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.powder-particle:nth-child(2) {
+  left: 40%;
+  animation-delay: 0.2s;
+}
+
+.powder-particle:nth-child(3) {
+  left: 60%;
+  animation-delay: 0.4s;
+}
+
+.powder-particle:nth-child(4) {
+  left: 80%;
+  animation-delay: 0.6s;
+}
+
+.powder-particle:nth-child(5) {
+  left: 50%;
+  animation-delay: 0.8s;
+}
+
+@keyframes powderFall {
+  0% {
+    transform: translateY(-20px) scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(60px) scale(1);
+  }
+  100% {
+    transform: translateY(80px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Water Pour Animation */
+.water-pour-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.water-stream {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(to bottom, #87CEEB, #4682B4);
+  transform: translateX(-50%);
+  animation: waterPour 1.5s ease-in-out;
+  border-radius: 2px;
+}
+
+.water-splash {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: 40px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(135, 206, 235, 0.6), transparent);
+  transform: translateX(-50%);
+  animation: waterSplash 1.5s ease-in-out;
+  border-radius: 50%;
+}
+
+.steam-effect {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  width: 30px;
+  height: 40px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.8), transparent);
+  transform: translateX(-50%);
+  animation: steamRise 2s ease-in-out;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+@keyframes waterPour {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    height: 80px;
+    opacity: 1;
+  }
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes waterSplash {
+  0% {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateX(-50%) translateY(0) scale(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+    transform: translateX(-50%) translateY(-10px) scale(1);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-30px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Milk Selection Styles */
+.milk-selection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.milk-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 3px solid #295105;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: milkBounce 2s ease-in-out infinite;
+}
+
+.milk-option:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.milk-option:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.milk-option:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.milk-option:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border-color: #1E2E10;
+}
+
+.milk-option.selected {
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.1);
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.milk-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.milk-option:hover .milk-image {
+  transform: scale(1.2);
+}
+
+.milk-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #1E2E10;
+  text-align: center;
+  font-family: 'Pixelify Sans', cursive;
+}
+
+@keyframes milkBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }

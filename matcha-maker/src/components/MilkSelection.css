@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap');
+
+.milk-selection-container {
+  position: relative;
+  width: 1024px;
+  height: 1366px;
+  background: linear-gradient(135deg, #FEFFE9 0%, #F0F8E8 50%, #E8F5E8 100%);
+  border: 5px solid #1E2E10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  animation: gentleContainerFloat 8s ease-in-out infinite;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes gentleContainerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.3deg);
+  }
+}
+
+.milk-selection-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('./Matcha1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  z-index: -2;
+}
+
+.milk-selection-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.milk-selection-content::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  background: url('./Matcha1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  z-index: -1;
+  border: 5px solid #295105;
+  border-radius: 10px;
+  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.milk-selection-header {
+  text-align: center;
+  margin: 20px 0 40px 0;
+}
+
+.milk-selection-title {
+  font-family: 'Pixelify Sans', cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 90px;
+  color: #1E2E10;
+  margin: 0;
+  animation: titleSlideIn 1.5s ease-out, titleGlow 3s ease-in-out 1.5s infinite alternate, titleFloat 4s ease-in-out 2s infinite;
+}
+
+.milk-selection-subtitle {
+  font-family: 'Pixelify Sans', cursive;
+  font-size: 20px;
+  color: #295105;
+  margin: 10px 0 0 0;
+  animation: subtitleFadeIn 2s ease-out 1s both;
+}
+
+@keyframes titleSlideIn {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes titleGlow {
+  0% {
+    text-shadow: 0 0 5px rgba(30, 46, 16, 0.3);
+  }
+  100% {
+    text-shadow: 0 0 20px rgba(30, 46, 16, 0.8), 0 0 30px rgba(41, 81, 5, 0.4);
+  }
+}
+
+@keyframes titleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes subtitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.milk-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  justify-items: center;
+  margin: 40px 0;
+  width: 100%;
+  max-width: 600px;
+}
+
+.milk-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px;
+  border: 4px solid #295105;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: milkBounce 2s ease-in-out infinite;
+  min-width: 150px;
+}
+
+.milk-option:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.milk-option:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.milk-option:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.milk-option:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  border-color: #1E2E10;
+}
+
+.milk-option.selected {
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.1);
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(76, 175, 80, 0.4);
+  animation-play-state: paused;
+}
+
+.milk-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.milk-option:hover .milk-image {
+  transform: scale(1.2);
+}
+
+.milk-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1E2E10;
+  text-align: center;
+  font-family: 'Pixelify Sans', cursive;
+}
+
+@keyframes milkBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+  width: 100%;
+}
+
+.back-button, .next-button {
+  padding: 20px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  border: 3px solid #1E2E10;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Pixelify Sans', cursive;
+}
+
+.back-button {
+  background: #FEFFE9;
+  color: #1E2E10;
+}
+
+.next-button {
+  background: #295105;
+  color: white;
+}
+
+.next-button.disabled {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  border-color: #ccc;
+}
+
+.next-button.enabled {
+  background: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.back-button:hover, .next-button.enabled:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.selection-feedback {
+  margin-top: 20px;
+  padding: 15px 30px;
+  background: rgba(76, 175, 80, 0.1);
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  animation: feedbackPulse 1s ease-in-out;
+}
+
+.selection-feedback p {
+  font-family: 'Pixelify Sans', cursive;
+  font-size: 18px;
+  color: #1E2E10;
+  margin: 0;
+  text-align: center;
+}
+
+@keyframes feedbackPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
